@@ -1,0 +1,43 @@
+---
+import { empresa, faq } from '../data/site';
+---
+
+<section id="duvidas" class="bg-papel py-20 md:py-28">
+  <div class="casca grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+    <header class="lg:sticky lg:top-32 lg:self-start">
+      <p class="etiqueta text-pulso">Dúvidas</p>
+      <h2 class="mt-5 text-[clamp(2rem,5vw,3.25rem)]">Podemos ajudar?</h2>
+      <p class="mt-5 max-w-sm leading-relaxed text-grafite/70">
+        Não achou a sua pergunta? Nosso time responde no WhatsApp em poucos minutos, todos
+        os dias.
+      </p>
+      <a href={empresa.whatsapp} class="btn btn-tinta mt-7">Perguntar no WhatsApp</a>
+    </header>
+
+    <div class="divide-y divide-tinta/12 border-y border-tinta/12">
+      {
+        faq.map((item) => (
+          <details name="faq" class="group">
+            <summary class="flex cursor-pointer list-none items-start justify-between gap-6 py-6 [&::-webkit-details-marker]:hidden">
+              <h3 class="font-display text-lg font-semibold md:text-xl">{item.pergunta}</h3>
+              <span
+                class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-tinta/20 transition-transform duration-200 group-open:rotate-45 group-open:border-fibra group-open:bg-fibra"
+                aria-hidden="true"
+              >
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                  <path
+                    d="M6 1v10M1 6h10"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </span>
+            </summary>
+            <p class="max-w-2xl pb-7 leading-relaxed text-grafite/75">{item.resposta}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>

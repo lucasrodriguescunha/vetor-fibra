@@ -1,0 +1,75 @@
+---
+import '../styles/global.css';
+import { empresa, cidades } from '../data/site';
+
+interface Props {
+  titulo?: string;
+  descricao?: string;
+}
+
+const {
+  titulo = `${empresa.nome} — ${empresa.slogan} com instalação grátis`,
+  descricao = empresa.descricao,
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://exemplo.com.br');
+
+const dadosEstruturados = {
+  '@context': 'https://schema.org',
+  '@type': 'InternetServiceProvider',
+  name: empresa.nome,
+  description: empresa.descricao,
+  telephone: empresa.telefone,
+  email: empresa.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: empresa.endereco,
+    addressCountry: 'BR',
+  },
+  areaServed: cidades,
+  url: canonical.href,
+};
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    <link rel="canonical" href={canonical.href} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#070c18" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={empresa.nome} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={canonical.href} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap"
+    />
+
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(dadosEstruturados)}
+      is:inline
+    />
+  </head>
+  <body>
+    <a
+      href="#planos"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-full focus:bg-fibra focus:px-5 focus:py-3 focus:font-semibold focus:text-tinta"
+    >
+      Ir para os planos
+    </a>
+    <slot />
+  </body>
+</html>

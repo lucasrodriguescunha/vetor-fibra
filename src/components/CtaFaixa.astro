@@ -1,0 +1,28 @@
+---
+import { empresa } from '../data/site';
+---
+
+<section class="bg-fibra text-tinta">
+  <div
+    class="casca flex flex-col gap-8 py-14 md:py-16 lg:flex-row lg:items-center lg:justify-between"
+  >
+    <div>
+      <p class="etiqueta text-tinta/60">Instalação gratuita · sem fidelidade</p>
+      <h2 class="mt-4 max-w-xl text-[clamp(1.875rem,4.5vw,2.75rem)]">
+        Não dá para trabalhar com internet caindo. Vamos resolver hoje.
+      </h2>
+    </div>
+
+    <div class="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
+      <a href={empresa.whatsapp} class="btn btn-tinta px-7 py-4 text-base">
+        Contratar meu plano
+      </a>
+      <a
+        href={empresa.telefoneLink}
+        class="btn border border-tinta/25 px-7 py-4 font-mono text-base hover:border-tinta"
+      >
+        {empresa.telefone}
+      </a>
+    </div>
+  </div>
+</section>

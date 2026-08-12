@@ -1,0 +1,57 @@
+---
+import { empresa, cidades, diferenciais } from '../data/site';
+---
+
+<section id="cobertura" class="bg-tinta py-20 text-papel md:py-28">
+  <div class="casca grid gap-14 lg:grid-cols-[1fr_1.05fr] lg:items-start lg:gap-20">
+    <div>
+      <p class="etiqueta text-fibra">Cobertura</p>
+      <h2 class="mt-5 text-[clamp(2rem,5vw,3.25rem)]">Onde você está?</h2>
+      <p class="mt-5 max-w-md text-lg leading-relaxed text-nevoa">
+        Selecione a sua região e confirmamos em minutos se a fibra já passa na sua rua. Se
+        ainda não passar, entramos em contato quando chegar.
+      </p>
+
+      <form id="form-cobertura" class="mt-9 flex flex-col gap-3 sm:flex-row">
+        <label for="cidade" class="sr-only">Sua região</label>
+        <select
+          id="cidade"
+          name="cidade"
+          class="w-full rounded-full border border-white/20 bg-tinta-suave px-5 py-4 text-base text-papel sm:flex-1"
+        >
+          {cidades.map((cidade) => <option value={cidade}>{cidade}</option>)}
+          <option value="Outra região">Outra região</option>
+        </select>
+        <button type="submit" class="btn btn-fibra shrink-0 px-7 py-4 text-base">
+          Verificar rua
+        </button>
+      </form>
+
+      <p class="mt-4 font-mono text-xs text-nevoa">
+        A verificação abre uma conversa no WhatsApp com a nossa equipe.
+      </p>
+    </div>
+
+    <ul class="grid gap-px overflow-hidden rounded-3xl bg-white/10">
+      {
+        diferenciais.map((item) => (
+          <li class="bg-tinta p-7 md:p-8">
+            <h3 class="text-xl md:text-2xl">{item.titulo}</h3>
+            <p class="mt-3 max-w-lg leading-relaxed text-nevoa">{item.texto}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<script define:vars={{ whats: empresa.whatsapp }}>
+  const form = document.getElementById('form-cobertura');
+
+  form?.addEventListener('submit', (evento) => {
+    evento.preventDefault();
+    const cidade = new FormData(form).get('cidade');
+    const texto = `Olá! Quero saber se a fibra já atende a minha rua em ${cidade}.`;
+    window.open(`${whats}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
+  });
+</script>

@@ -1,0 +1,29 @@
+---
+import { empresa, cidades } from '../data/site';
+---
+
+<div class="hidden border-b border-white/10 bg-tinta text-papel lg:block">
+  <div class="casca flex h-11 items-center justify-between">
+    <p class="etiqueta text-nevoa">
+      Rede própria em <span class="text-fibra">{cidades.length} regiões</span> — suporte 24h
+    </p>
+
+    <nav aria-label="Atalhos do cliente" class="flex items-center gap-6">
+      <a
+        href={empresa.segundaVia}
+        class="text-[0.8125rem] text-nevoa transition-colors hover:text-papel"
+        >2ª via de boleto</a
+      >
+      <a
+        href={empresa.whatsapp}
+        class="text-[0.8125rem] text-nevoa transition-colors hover:text-papel"
+        >Suporte técnico</a
+      >
+      <a
+        href={empresa.telefoneLink}
+        class="font-mono text-[0.8125rem] font-medium text-papel transition-colors hover:text-fibra"
+        >{empresa.telefone}</a
+      >
+    </nav>
+  </div>
+</div>

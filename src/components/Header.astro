@@ -1,0 +1,99 @@
+---
+import { empresa, menu } from '../data/site';
+import Topbar from './Topbar.astro';
+import Logo from './Logo.astro';
+---
+
+<header class="sticky top-0 z-50">
+  <Topbar />
+
+  <div
+    id="barra-principal"
+    class="border-b border-white/10 bg-tinta/85 backdrop-blur-md transition-colors duration-300"
+  >
+    <div class="casca flex h-[4.5rem] items-center justify-between gap-6">
+      <a href="#topo" class="shrink-0" aria-label={`${empresa.nome} — início`}>
+        <Logo class="h-8 w-auto" />
+      </a>
+
+      <nav aria-label="Navegação principal" class="hidden items-center gap-8 lg:flex">
+        {
+          menu.map((item) => (
+            <a
+              href={item.href}
+              class="text-sm font-medium text-nevoa transition-colors hover:text-papel"
+            >
+              {item.label}
+            </a>
+          ))
+        }
+      </nav>
+
+      <div class="hidden items-center gap-3 lg:flex">
+        <a href={empresa.areaCliente} class="btn btn-linha py-3 text-sm">Área do cliente</a>
+        <a href={empresa.whatsapp} class="btn btn-fibra py-3 text-sm">Contratar</a>
+      </div>
+
+      <button
+        type="button"
+        id="abrir-menu"
+        class="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-papel lg:hidden"
+        aria-expanded="false"
+        aria-controls="menu-mobile"
+      >
+        <span class="sr-only">Abrir menu</span>
+        <svg width="20" height="14" viewBox="0 0 20 14" fill="none" aria-hidden="true">
+          <path d="M0 1h20M0 7h20M0 13h13" stroke="currentColor" stroke-width="1.8"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Menu mobile -->
+  <div
+    id="menu-mobile"
+    hidden
+    class="border-b border-white/10 bg-tinta px-5 pt-2 pb-6 lg:hidden"
+  >
+    <nav aria-label="Navegação mobile" class="flex flex-col">
+      {
+        menu.map((item) => (
+          <a
+            href={item.href}
+            class="border-b border-white/10 py-4 font-display text-xl text-papel"
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+    <div class="mt-6 flex flex-col gap-3">
+      <a href={empresa.whatsapp} class="btn btn-fibra w-full">Contratar agora</a>
+      <a href={empresa.areaCliente} class="btn btn-linha w-full">Área do cliente</a>
+      <a href={empresa.telefoneLink} class="mt-2 text-center font-mono text-sm text-nevoa">
+        {empresa.telefone}
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const botao = document.getElementById('abrir-menu');
+  const menu = document.getElementById('menu-mobile');
+
+  if (botao && menu) {
+    const alternar = (abrir: boolean) => {
+      menu.hidden = !abrir;
+      botao.setAttribute('aria-expanded', String(abrir));
+      botao.querySelector('span')!.textContent = abrir ? 'Fechar menu' : 'Abrir menu';
+    };
+
+    botao.addEventListener('click', () => alternar(menu.hidden));
+    menu.querySelectorAll('a').forEach((link) =>
+      link.addEventListener('click', () => alternar(false)),
+    );
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !menu.hidden) alternar(false);
+    });
+  }
+</script>

@@ -1,0 +1,43 @@
+---
+import { depoimentos } from '../data/site';
+---
+
+<section id="depoimentos" class="border-y border-tinta/10 bg-white py-20 md:py-28">
+  <div class="casca">
+    <header class="max-w-2xl">
+      <p class="etiqueta text-pulso">Depoimentos</p>
+      <h2 class="mt-5 text-[clamp(2rem,5vw,3.25rem)]">O que dizem nossos clientes</h2>
+      <p class="mt-5 text-lg leading-relaxed text-grafite/70">
+        Avaliações de quem já trocou de provedor e ficou. Todas coletadas na pesquisa de
+        satisfação enviada após a instalação.
+      </p>
+    </header>
+
+    <ul class="mt-14 grid gap-5 md:grid-cols-3">
+      {
+        depoimentos.map((item) => (
+          <li class="flex flex-col rounded-3xl bg-papel p-7 md:p-8">
+            <div class="flex gap-1 text-fibra" aria-label="Nota 5 de 5">
+              {Array.from({ length: 5 }).map(() => (
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="m12 2 2.9 6.26 6.85.72-5.1 4.6 1.44 6.72L12 16.9l-6.09 3.4 1.44-6.72-5.1-4.6 6.85-.72L12 2Z" />
+                </svg>
+              ))}
+            </div>
+
+            <blockquote class="mt-6 flex-1 text-[1.0625rem] leading-relaxed text-grafite/85">
+              {item.texto}
+            </blockquote>
+
+            <footer class="mt-7 border-t border-tinta/10 pt-5">
+              <p class="font-display text-lg font-semibold">{item.nome}</p>
+              <p class="mt-1 font-mono text-xs text-grafite/55">
+                {item.bairro} · {item.desde}
+              </p>
+            </footer>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

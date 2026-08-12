@@ -1,0 +1,49 @@
+---
+interface Props {
+  class?: string;
+}
+const { class: classe = 'h-8 w-auto' } = Astro.props;
+---
+
+<svg
+  class={classe}
+  viewBox="0 0 168 32"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  role="img"
+  aria-label="Vetor Fibra"
+>
+  <!-- Marca: um feixe de fibra que vira seta -->
+  <path
+    d="M4 22.5C10.5 22.5 13 9.5 20 9.5s9.5 13 16 13"
+    stroke="var(--color-fibra, #38f2c0)"
+    stroke-width="3"
+    stroke-linecap="round"></path>
+  <path
+    d="M4 27.5C10.5 27.5 13 14.5 20 14.5s9.5 13 16 13"
+    stroke="currentColor"
+    stroke-opacity="0.35"
+    stroke-width="2"
+    stroke-linecap="round"></path>
+  <circle cx="36" cy="22.5" r="3.2" fill="var(--color-fibra, #38f2c0)"></circle>
+
+  <text
+    x="50"
+    y="24"
+    font-family="Familjen Grotesk, sans-serif"
+    font-size="21"
+    font-weight="700"
+    letter-spacing="-0.9"
+    fill="currentColor">VETOR</text
+  >
+  <text
+    x="122"
+    y="24"
+    font-family="Familjen Grotesk, sans-serif"
+    font-size="21"
+    font-weight="400"
+    letter-spacing="-0.5"
+    fill="currentColor"
+    opacity="0.6">fibra</text
+  >
+</svg>

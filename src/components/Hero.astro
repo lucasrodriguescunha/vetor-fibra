@@ -1,0 +1,112 @@
+---
+import { empresa, indicadores } from '../data/site';
+
+const feixes = [
+  { d: 'M-60 250C160 250 240 96 470 96s330 154 560 154 300-120 520-120', atraso: '0s', opacidade: 0.55 },
+  { d: 'M-60 300C180 300 260 168 500 168s340 132 580 132 300-72 520-72', atraso: '0.9s', opacidade: 0.4 },
+  { d: 'M-60 200C140 200 220 40 460 40s320 160 560 160 320-160 540-160', atraso: '1.8s', opacidade: 0.3 },
+  { d: 'M-60 352C200 352 280 244 520 244s330 108 570 108 300-40 520-40', atraso: '2.6s', opacidade: 0.25 },
+];
+---
+
+<section id="topo" class="relative isolate overflow-hidden bg-tinta text-papel">
+  <!-- Assinatura: feixes de fibra com pulsos de luz correndo -->
+  <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+    <svg
+      class="h-full w-full"
+      viewBox="0 0 1440 400"
+      preserveAspectRatio="xMidYMid slice"
+      fill="none"
+    >
+      <defs>
+        <linearGradient id="brilho" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#38f2c0" stop-opacity="0"></stop>
+          <stop offset="50%" stop-color="#38f2c0"></stop>
+          <stop offset="100%" stop-color="#5b7cff" stop-opacity="0"></stop>
+        </linearGradient>
+        <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#5b7cff" stop-opacity="0.35"></stop>
+          <stop offset="100%" stop-color="#5b7cff" stop-opacity="0"></stop>
+        </radialGradient>
+      </defs>
+
+      <ellipse cx="1120" cy="150" rx="520" ry="330" fill="url(#halo)"></ellipse>
+
+      {
+        feixes.map((feixe) => (
+          <>
+            <path
+              d={feixe.d}
+              stroke="#8895ae"
+              stroke-opacity={feixe.opacidade * 0.35}
+              stroke-width="1"
+            />
+            <path
+              class="pulso-luz"
+              d={feixe.d}
+              stroke="url(#brilho)"
+              stroke-width="2"
+              stroke-linecap="round"
+              style={`animation-delay:${feixe.atraso}`}
+            />
+          </>
+        ))
+      }
+    </svg>
+  </div>
+
+  <!-- Véu que garante contraste do texto sobre os feixes -->
+  <div
+    class="pointer-events-none absolute inset-0 bg-[linear-gradient(105deg,var(--color-tinta)_30%,color-mix(in_srgb,var(--color-tinta)_55%,transparent)_62%,transparent_92%)]"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div class="casca relative py-20 md:py-28 lg:py-32">
+    <p class="etiqueta surgir text-fibra">100% fibra óptica · rede própria</p>
+
+    <h1
+      class="surgir mt-6 max-w-[15ch] text-[clamp(2.75rem,8.5vw,5.5rem)]"
+      style="animation-delay:.08s"
+    >
+      A luz sai da central e <span class="text-fibra">não para</span> até a sua casa.
+    </h1>
+
+    <p
+      class="surgir mt-7 max-w-xl text-lg leading-relaxed text-nevoa md:text-xl"
+      style="animation-delay:.16s"
+    >
+      Sem cabo de cobre no meio do caminho, sem fidelidade e sem taxa de instalação. Você
+      recebe a velocidade que contratou, inclusive às oito da noite.
+    </p>
+
+    <div class="surgir mt-10 flex flex-wrap gap-3" style="animation-delay:.24s">
+      <a href="#planos" class="btn btn-fibra px-7 py-4 text-base">Ver planos e preços</a>
+      <a href={empresa.whatsapp} class="btn btn-linha px-7 py-4 text-base">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path
+            d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.38a9.86 9.86 0 0 0 4.74 1.21c5.46 0 9.9-4.44 9.9-9.9S17.5 2 12.04 2Zm5.8 14.03c-.24.68-1.4 1.3-1.94 1.34-.5.05-1.13.07-1.82-.11-.42-.13-.96-.31-1.65-.6-2.9-1.25-4.8-4.17-4.95-4.36-.14-.2-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.27-.29.58-.36.78-.36l.55.01c.18.01.42-.07.65.5.24.58.82 2.01.9 2.16.07.14.12.31.02.5-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.41.28.15.45.12.61-.07.17-.19.71-.82.9-1.11.19-.29.38-.24.64-.14.26.09 1.68.79 1.97.94.29.14.48.21.55.33.07.12.07.7-.17 1.38Z"
+          ></path>
+        </svg>
+        Falar no WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <!-- Indicadores da rede -->
+  <div class="relative border-t border-white/10">
+    <div class="casca grid grid-cols-2 divide-x divide-white/10 md:grid-cols-4">
+      {
+        indicadores.map((item) => (
+          <div class="px-1 py-6 first:pl-0 md:py-8 [&:nth-child(3)]:border-l-0 md:[&:nth-child(3)]:border-l">
+            <p class="numeral text-3xl md:text-4xl">
+              {item.valor}
+              <span class="font-mono text-base font-medium text-fibra">{item.unidade}</span>
+            </p>
+            <p class="mt-2 pr-4 text-[0.8125rem] leading-snug text-nevoa">{item.label}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

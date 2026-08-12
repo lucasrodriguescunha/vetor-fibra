@@ -1,0 +1,140 @@
+---
+import { empresa, planos } from '../data/site';
+---
+
+<section id="planos" class="bg-papel py-20 md:py-28">
+  <div class="casca">
+    <header class="max-w-2xl">
+      <p class="etiqueta text-pulso">Planos residenciais</p>
+      <h2 class="mt-5 text-[clamp(2rem,5vw,3.25rem)]">
+        Escolha pela quantidade de gente em casa, não pelo número maior.
+      </h2>
+      <p class="mt-5 text-lg leading-relaxed text-grafite/70">
+        Todos os planos vêm com roteador Wi‑Fi 6, instalação gratuita e nenhum contrato de
+        fidelidade. Se não servir, você troca de faixa sem custo.
+      </p>
+    </header>
+
+    <ul class="mt-14 grid gap-5 lg:grid-cols-3">
+      {
+        planos.map((plano) => (
+          <li
+            class:list={[
+              'relative flex flex-col rounded-3xl border p-7 transition-transform duration-200 hover:-translate-y-1 md:p-8',
+              plano.destaque
+                ? 'border-transparent bg-tinta text-papel shadow-[0_24px_60px_-24px_rgba(7,12,24,0.55)]'
+                : 'border-tinta/12 bg-white',
+            ]}
+          >
+            {plano.destaque && (
+              <span class="etiqueta absolute -top-3 left-7 rounded-full bg-fibra px-3 py-1.5 text-tinta">
+                Mais contratado
+              </span>
+            )}
+
+            <p
+              class:list={[
+                'etiqueta',
+                plano.destaque ? 'text-fibra' : 'text-pulso',
+              ]}
+            >
+              {plano.nome}
+            </p>
+
+            <p class="mt-5 flex items-end gap-2">
+              <span class="numeral text-[4.5rem] md:text-[5rem]">{plano.velocidade}</span>
+              <span
+                class:list={[
+                  'pb-2 font-mono text-sm font-medium',
+                  plano.destaque ? 'text-nevoa' : 'text-grafite/55',
+                ]}
+              >
+                megas
+              </span>
+            </p>
+
+            <p
+              class:list={[
+                'mt-4 text-[0.9375rem] leading-relaxed',
+                plano.destaque ? 'text-nevoa' : 'text-grafite/70',
+              ]}
+            >
+              {plano.perfil}
+            </p>
+
+            <ul
+              class:list={[
+                'mt-7 space-y-3 border-t pt-7 text-[0.9375rem]',
+                plano.destaque ? 'border-white/12' : 'border-tinta/10',
+              ]}
+            >
+              {plano.beneficios.map((beneficio) => (
+                <li class="flex items-start gap-3">
+                  <svg
+                    class="mt-1 shrink-0 text-fibra"
+                    width="14"
+                    height="11"
+                    viewBox="0 0 14 11"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M1 5.5 5 9.5 13 1"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                  <span class={plano.destaque ? 'text-papel/85' : 'text-grafite/80'}>
+                    {beneficio}
+                  </span>
+                </li>
+              ))}
+            </ul>
+
+            <div class="mt-auto pt-9">
+              <p
+                class:list={[
+                  'font-mono text-xs',
+                  plano.destaque ? 'text-nevoa' : 'text-grafite/55',
+                ]}
+              >
+                por mês
+              </p>
+              <p class="mt-1 flex items-baseline">
+                <span
+                  class:list={[
+                    'font-display text-lg font-medium',
+                    plano.destaque ? 'text-nevoa' : 'text-grafite/60',
+                  ]}
+                >
+                  R$
+                </span>
+                <span class="numeral ml-1 text-[2.75rem]">{plano.preco}</span>
+                <span class="font-display text-xl font-medium">{plano.centavos}</span>
+              </p>
+
+              <a
+                href={empresa.whatsapp}
+                class:list={[
+                  'btn mt-6 w-full',
+                  plano.destaque ? 'btn-fibra' : 'btn-tinta',
+                ]}
+              >
+                Contratar {plano.velocidade} megas
+              </a>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="mt-8 text-sm text-grafite/60">
+      Precisa de plano para empresa, IP dedicado ou link redundante?
+      <a href={empresa.whatsapp} class="font-medium text-tinta underline underline-offset-4">
+        Fale com o time corporativo
+      </a>.
+    </p>
+  </div>
+</section>

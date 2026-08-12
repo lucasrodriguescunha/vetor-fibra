@@ -1,0 +1,106 @@
+---
+import { empresa, menu, redes, cidades } from '../data/site';
+import Logo from './Logo.astro';
+
+const ano = new Date().getFullYear();
+---
+
+<footer id="rodape" class="bg-tinta pt-16 text-papel md:pt-20">
+  <div class="casca">
+    <div class="grid gap-12 border-b border-white/10 pb-14 md:grid-cols-2 lg:grid-cols-4">
+      <div class="lg:col-span-1">
+        <Logo class="h-8 w-auto" />
+        <p class="mt-5 max-w-xs text-sm leading-relaxed text-nevoa">
+          {empresa.descricao}
+        </p>
+        <ul class="mt-6 flex gap-3">
+          {
+            redes.map((rede) => (
+              <li>
+                <a
+                  href={rede.href}
+                  class="flex h-10 items-center rounded-full border border-white/15 px-4 text-xs font-medium text-nevoa transition-colors hover:border-fibra hover:text-fibra"
+                >
+                  {rede.nome}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <nav aria-labelledby="rodape-menu">
+        <h2 id="rodape-menu" class="etiqueta text-fibra">Navegar</h2>
+        <ul class="mt-5 space-y-3 text-sm">
+          {
+            menu.map((item) => (
+              <li>
+                <a href={item.href} class="text-nevoa transition-colors hover:text-papel">
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <nav aria-labelledby="rodape-cliente">
+        <h2 id="rodape-cliente" class="etiqueta text-fibra">Área do cliente</h2>
+        <ul class="mt-5 space-y-3 text-sm">
+          <li>
+            <a href={empresa.areaCliente} class="text-nevoa transition-colors hover:text-papel"
+              >Central do assinante</a
+            >
+          </li>
+          <li>
+            <a href={empresa.segundaVia} class="text-nevoa transition-colors hover:text-papel"
+              >2ª via de boleto</a
+            >
+          </li>
+          <li>
+            <a href={empresa.whatsapp} class="text-nevoa transition-colors hover:text-papel"
+              >Suporte técnico 24h</a
+            >
+          </li>
+          <li>
+            <a href={empresa.whatsapp} class="text-nevoa transition-colors hover:text-papel"
+              >Contrato e regulamentos</a
+            >
+          </li>
+        </ul>
+      </nav>
+
+      <div>
+        <h2 class="etiqueta text-fibra">Fale conosco</h2>
+        <ul class="mt-5 space-y-3 text-sm text-nevoa">
+          <li>
+            <a href={empresa.telefoneLink} class="font-mono transition-colors hover:text-papel"
+              >{empresa.telefone}</a
+            >
+          </li>
+          <li>
+            <a href={`mailto:${empresa.email}`} class="transition-colors hover:text-papel"
+              >{empresa.email}</a
+            >
+          </li>
+          <li class="max-w-[16rem] leading-relaxed">{empresa.endereco}</li>
+        </ul>
+
+        <p class="mt-6 font-mono text-[0.6875rem] leading-relaxed text-nevoa/70">
+          Atendemos: {cidades.join(' · ')}
+        </p>
+      </div>
+    </div>
+
+    <div
+      class="flex flex-col gap-3 py-8 text-xs text-nevoa/70 md:flex-row md:items-center md:justify-between"
+    >
+      <p>
+        © {ano} {empresa.nome} — Todos os direitos reservados. {empresa.razaoSocial} · CNPJ {
+          empresa.cnpj
+        }
+      </p>
+      <p>Velocidades sujeitas à tecnologia e à infraestrutura do endereço.</p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,37 @@
+---
+import { empresa, institucional } from '../data/site';
+---
+
+<section id="institucional" class="bg-papel py-20 md:py-28">
+  <div class="casca grid gap-14 lg:grid-cols-[1.15fr_1fr] lg:gap-20">
+    <div>
+      <p class="etiqueta text-pulso">Quem somos</p>
+      <h2 class="mt-5 text-[clamp(2rem,5vw,3.25rem)]">
+        Um provedor da região, com rede própria e time na esquina.
+      </h2>
+      <div class="mt-7 space-y-5 text-lg leading-relaxed text-grafite/75">
+        {institucional.texto.map((paragrafo) => <p>{paragrafo}</p>)}
+      </div>
+
+      <a href={empresa.whatsapp} class="btn btn-tinta mt-9 px-7 py-4 text-base">
+        Conversar com a equipe
+      </a>
+    </div>
+
+    <div class="grid gap-5 self-start sm:grid-cols-2 lg:grid-cols-1">
+      <article class="rounded-3xl border border-tinta/12 bg-white p-7 md:p-8">
+        <p class="etiqueta text-grafite/50">Missão</p>
+        <p class="mt-4 font-display text-xl leading-snug md:text-2xl">
+          {institucional.missao}
+        </p>
+      </article>
+
+      <article class="rounded-3xl bg-tinta p-7 text-papel md:p-8">
+        <p class="etiqueta text-fibra">Visão</p>
+        <p class="mt-4 font-display text-xl leading-snug md:text-2xl">
+          {institucional.visao}
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
